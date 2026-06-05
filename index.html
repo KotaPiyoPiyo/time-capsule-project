@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEAMS Time Capsule Project - 予約サイト</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=DotGothic16&family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beams: {
+                            orange: '#FF5A00',
+                            black: '#111111',
+                            charcoal: '#1A1A1A',
+                            cream: '#F9F8F6',
+                            gray: '#E5E5E5',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                        dot: ['DotGothic16', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* スムーズスクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF5A00;
+            border-radius: 4px;
+        }
+        /* ドットパターン の背景 */
+        .bg-dots {
+            background-image: radial-gradient(#FF5A00 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-beams-cream text-beams-black font-sans antialiased overflow-x-hidden">
+
+    <!-- ヘッダー -->
+    <header class="sticky top-0 z-50 bg-beams-black/95 backdrop-blur-md text-white border-b-2 border-beams-orange transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- BEAMSライクなロゴアイコン -->
+                <div class="bg-beams-orange text-white p-2.5 rounded-full font-black tracking-widest text-lg font-space shadow-md shadow-beams-orange/20 flex items-center justify-center">
+                    B
+                </div>
+                <div>
+                    <span class="font-space font-extrabold tracking-widest text-2xl">BEAMS</span>
+                    <span class="text-xs block tracking-widest text-beams-orange font-bold -mt-1">Time Capsule Project</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-bold tracking-wider">
+                <a href="#about" class="hover:text-beams-orange transition-colors">CONCEPT</a>
+                <a href="#flow" class="hover:text-beams-orange transition-colors">EXPERIENCE</a>
+                <a href="#info" class="hover:text-beams-orange transition-colors">OUTLINE</a>
+                <a href="#my-reservations-section" class="hover:text-beams-orange transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-ticket-simple text-beams-orange"></i> 予約確認
+                </a>
+            </nav>
+
+            <div>
+                <a href="#booking-section" class="bg-beams-orange text-white px-6 py-3 rounded-full font-bold text-sm tracking-widest hover:bg-white hover:text-beams-orange border border-beams-orange transition-all duration-300 shadow-lg shadow-beams-orange/30 transform hover:-translate-y-0.5">
+                    予約する <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="relative bg-beams-black text-white min-h-[90vh] flex items-center overflow-hidden py-12 md:py-20">
+        <!-- ドット背景とグラデーション -->
+        <div class="absolute inset-0 bg-dots opacity-10"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-beams-orange rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-beams-orange rounded-full blur-[120px] opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- テキストエリア -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-beams-orange/10 border border-beams-orange/30 text-beams-orange font-bold text-xs tracking-widest uppercase">
+                        <span class="w-2 h-2 rounded-full bg-beams-orange animate-ping"></span>
+                        BEAMS LIFE YOKOHAMA - Time Capsule Project
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl font-black leading-none tracking-tight">
+                        あの頃の <span class="text-beams-orange inline-block transform -rotate-2 bg-white text-beams-black px-4 py-1 rounded-md my-1 shadow-lg font-sans">「熱気」</span> を<br>
+                        呼び覚まし、自分らしさをまとう。
+                    </h1>
+                    
+                    <p class="text-gray-300 text-base sm:text-lg font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        かつて何かに盲目に夢中になっていた「あの頃」の圧倒的な熱気を取り戻し、自分自身を見つめ直す。BEAMSのスタッフがお客さまのストーリーを聞きながら一緒にカプセルを作成し、あなたのルーツを現代のスタイリングへ昇華する2時間30分のエモーショナルな体験。コーディネートした服はその場でご購入いただけます。
+                    </p>
+
+                    <!-- 主要条件タグ -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                        <div class="bg-beams-charcoal/80 border border-neutral-800 p-4 rounded-xl text-center">
+                            <i class="fa-solid fa-location-dot text-beams-orange text-lg mb-1"></i>
+                            <span class="block text-xs text-neutral-400">開催地</span>
+                            <span class="font-bold text-sm block">BEAMS ライフ横浜</span>
+                        </div>
+                        <div class="bg-beams-charcoal/80 border border-neutral-800 p-4 rounded-xl text-center">
+                            <i class="fa-solid fa-clock text-beams-orange text-lg mb-1"></i>
+                            <span class="block text-xs text-neutral-400">体験時間</span>
+                            <span class="font-bold text-sm block">2時間30分</span>
+                        </div>
+                        <div class="bg-beams-charcoal/80 border border-neutral-800 p-4 rounded-xl text-center">
+                            <i class="fa-solid fa-yen-sign text-beams-orange text-lg mb-1"></i>
+                            <span class="block text-xs text-neutral-400">参加費</span>
+                            <span class="font-bold text-sm block">¥4,980 <span class="text-[10px] text-neutral-400">(税込)</span></span>
+                        </div>
+                        <div class="bg-beams-charcoal/80 border border-neutral-800 p-4 rounded-xl text-center">
+                            <i class="fa-solid fa-bag-shopping text-beams-orange text-lg mb-1"></i>
+                            <span class="block text-xs text-neutral-400">購入</span>
+                            <span class="font-bold text-sm block">その場で可能</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 pt-6 justify-center lg:justify-start">
+                        <a href="#booking-section" class="w-full sm:w-auto text-center bg-beams-orange text-white px-8 py-4 rounded-xl font-bold tracking-widest hover:bg-white hover:text-beams-orange border-2 border-beams-orange transition-all duration-300 shadow-xl shadow-beams-orange/20 text-lg">
+                            予約スケジュールを選ぶ <i class="fa-solid fa-calendar-days ml-1"></i>
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto text-center text-neutral-400 hover:text-white px-6 py-4 rounded-xl font-semibold tracking-wider transition-colors text-sm flex items-center justify-center gap-2 border border-neutral-800 hover:border-neutral-700 bg-beams-charcoal/40">
+                            どんなサービス？ <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ビジュアルエリア -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-72 h-96 sm:w-80 sm:h-[450px] bg-beams-charcoal rounded-3xl border-4 border-beams-orange shadow-2xl overflow-hidden p-6 flex flex-col justify-between transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <!-- カプセル風の幾何学パターン -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-beams-orange/10 via-transparent to-black pointer-events-none"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-beams-orange/20 rounded-full blur-2xl"></div>
+                        
+                        <div class="flex justify-between items-start relative z-10">
+                            <span class="text-[10px] font-space tracking-widest text-beams-orange font-bold uppercase border border-beams-orange/40 px-2.5 py-1 rounded-full">BEAMS LIFE YOKOHAMA</span>
+                            <span class="font-bold text-xs text-neutral-400">Time Capsule Project</span>
+                        </div>
+
+                        <!-- タイムカプセル風：オレンジ色の時計のロゴ (SVG) -->
+                        <div class="relative z-10 flex flex-col items-center justify-center my-6">
+                            <svg class="w-32 h-32 text-beams-orange animate-pulse" style="animation-duration: 4s;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 時計の外輪 -->
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                                <!-- 時計の目盛り（ドット） -->
+                                <circle cx="12" cy="5" r="0.75" fill="currentColor" />
+                                <circle cx="19" cy="12" r="0.75" fill="currentColor" />
+                                <circle cx="12" cy="19" r="0.75" fill="currentColor" />
+                                <circle cx="5" cy="12" r="0.75" fill="currentColor" />
+                                <!-- 時計の針（中心、時針、分針） -->
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                                <path stroke-linecap="round" d="M12 12L12 7" stroke-width="2.5" class="origin-[12px_12px]" style="animation: spin 60s linear infinite;" />
+                                <path stroke-linecap="round" d="M12 12L16 14" stroke-width="2" class="origin-[12px_12px]" style="animation: spin 720s linear infinite;" />
+                            </svg>
+                            <p class="font-dot text-beams-orange text-lg tracking-widest mt-4">TIMELESS</p>
+                            <p class="text-[10px] text-neutral-400 mt-1">UNLOCK YOUR HISTORY</p>
+                        </div>
+
+                        <div class="border-t border-neutral-800 pt-4 relative z-10">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-beams-orange/20 flex items-center justify-center text-beams-orange font-bold text-xs">
+                                    01
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">当日会場でカプセルを作成</p>
+                                    <p class="text-[10px] text-neutral-400">思い出の品と撮影写真が一つに</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- コンセプト紹介 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-beams-orange font-extrabold text-sm tracking-widest block uppercase">THE CONCEPT</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-beams-black tracking-tight leading-tight">
+                    あの頃の熱気を取り戻し、<br>
+                    自分らしさを見つめ直す。
+                </h2>
+                <div class="h-1 w-20 bg-beams-orange mx-auto rounded-full"></div>
+                <p class="text-neutral-600 text-base leading-relaxed text-left md:text-center">
+                    子供のころ、あなたの宝箱には何が入っていましたか？<br>
+                    すり減ったゲームソフト、お気に入りのアニメカード、<br>
+                    秘密基地で作った謎のキーホルダー、泥だらけのミニカー。<br><br>
+                    理屈抜きにあなたを突き動かした「スキ」の初期衝動こそが、今のあなたのアイデンティティの原点です。<br>
+                    圧倒的な熱気に満ちていた「あの頃」を呼び覚まし、今のあなたへと繋ぎ直すことで、<strong>本当の「自分らしさ」を見つめ直すきっかけ</strong>を提供する、まったく新しいエモーショナル・ファッションセッションです。
+                </p>
+            </div>
+
+            <!-- サービスの特徴グリッド -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1 -->
+                <div class="bg-beams-cream p-8 rounded-2xl border-2 border-transparent hover:border-beams-orange transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-beams-orange text-white flex items-center justify-center text-xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-beams-black">1. 思い出の品を持参する</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        子供時代に夢中だったおもちゃや本、写真などの「熱気の源」をご持参ください。何個でも、思い出の写真でも構いません（※当日は実物をご持参いただく必要があります）。
+                    </p>
+                </div>
+                <!-- 2 -->
+                <div class="bg-beams-cream p-8 rounded-2xl border-2 border-transparent hover:border-beams-orange transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-beams-orange text-white flex items-center justify-center text-xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-comments text-lg"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-beams-black">2. 店員とタイムカプセルを作る</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        BEAMSスタッフがあなたの「スキ」のエピソードを丁寧にお聞きしながら、その場で語り合い、特製のカプセルへパッキング。あなただけのオリジナルカプセルを制作します。
+                    </p>
+                </div>
+                <!-- 3 -->
+                <div class="bg-beams-cream p-8 rounded-2xl border-2 border-transparent hover:border-beams-orange transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-beams-orange text-white flex items-center justify-center text-xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3 text-beams-black">3. 自分らしさをまとう服との出会い</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        分析したルーツのエッセンスを現代のスタイルに昇華した、最高のコーディネートをご提案。お気に入りの服は、もちろんその場でご購入いただけます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- タイムライン / 体験フロー -->
+    <section id="flow" class="py-20 bg-beams-black text-white relative">
+        <div class="absolute inset-0 bg-dots opacity-5"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-beams-orange font-extrabold text-sm tracking-widest block uppercase">2.5-HOUR TIMELINE</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">自分を呼び覚ます、充実の2時間30分</h2>
+                <p class="text-neutral-400 text-sm max-w-xl mx-auto">
+                    思い出を形にし、新たなあなたに生まれ変わる、1対1の贅沢なプライベート体験です。
+                </p>
+            </div>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:left-4 sm:before:left-1/2 before:w-0.5 before:bg-beams-orange/30">
+                <!-- Step 1 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                    <div class="sm:w-[45%] order-2 sm:order-1 sm:text-right mt-4 sm:mt-0">
+                        <span class="text-beams-orange font-bold text-xs uppercase tracking-widest">30 Minutes</span>
+                        <h4 class="text-lg font-extrabold mt-1">思い出の開封 & カプセル作成セッション</h4>
+                        <p class="text-sm text-neutral-400 mt-2">
+                            BEAMS ライフ横浜の特設スペースにて、ご持参いただいた思い出の品を広げます。スタッフがお客さまの熱狂的なエピソードをインタビューしながら、その場で特製の金属製タイムカプセル容器へのパッキングを行い、タイムカプセルの「土台」を作り上げます。
+                        </p>
+                    </div>
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-beams-orange border-4 border-beams-black flex items-center justify-center text-xs font-bold text-white z-10 group-hover:scale-110 transition-transform order-1 sm:order-2">
+                        1
+                    </div>
+                    <div class="sm:w-[45%] order-3"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                    <div class="sm:w-[45%] order-2 sm:order-1"></div>
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-beams-orange border-4 border-beams-black flex items-center justify-center text-xs font-bold text-white z-10 group-hover:scale-110 transition-transform order-1">
+                        2
+                    </div>
+                    <div class="sm:w-[45%] order-3 mt-4 sm:mt-0">
+                        <span class="text-beams-orange font-bold text-xs uppercase tracking-widest">60 Minutes</span>
+                        <h4 class="text-lg font-extrabold mt-1">プライベートフィッティング＆ルーツ提案</h4>
+                        <p class="text-sm text-neutral-400 mt-2">
+                            あなたの初期衝動を刺激する素材、色、サイジングに落とし込んだ、BEAMS ライフ横浜の最新コーディネートをご提案。お気に入りの組み合わせが見つかるまで何度も試着いただけます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                    <div class="sm:w-[45%] order-2 sm:order-1 sm:text-right mt-4 sm:mt-0">
+                        <span class="text-beams-orange font-bold text-xs uppercase tracking-widest">30 Minutes</span>
+                        <h4 class="text-lg font-extrabold mt-1">イベントスペース撮影 & カプセル封入式</h4>
+                        <p class="text-sm text-neutral-400 mt-2">
+                            提案されたスタイリングを纏い、店舗内の特設イベントスペースにて記念撮影を行います。撮影されたチェキやプリント写真は、最初に作ったタイムカプセルの中へ店員と一緒に封入。思い出と今のあなたが一体となった完全版カプセルが完成します。
+                        </p>
+                    </div>
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-beams-orange border-4 border-beams-black flex items-center justify-center text-xs font-bold text-white z-10 group-hover:scale-110 transition-transform order-1 sm:order-2">
+                        3
+                    </div>
+                    <div class="sm:w-[45%] order-3"></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                    <div class="sm:w-[45%] order-2 sm:order-1"></div>
+                    <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-beams-orange border-4 border-beams-black flex items-center justify-center text-xs font-bold text-white z-10 group-hover:scale-110 transition-transform order-1">
+                        4
+                    </div>
+                    <div class="sm:w-[45%] order-3 mt-4 sm:mt-0">
+                        <span class="text-beams-orange font-bold text-xs uppercase tracking-widest">30 Minutes</span>
+                        <h4 class="text-lg font-extrabold mt-1">その場で購入可能！ショッピング＆タイムカプセルお持ち帰り</h4>
+                        <p class="text-sm text-neutral-400 mt-2">
+                            完成した特製タイムカプセルは、そのままお持ち帰りいただけます。お気に入りのコーディネートは、その場ですぐに購入可能です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 概要詳細 -->
+    <section id="info" class="py-16 bg-white border-b border-beams-gray">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-2xl font-extrabold mb-8 text-center text-beams-black">EVENT OUTLINE / 開催概要</h3>
+            
+            <div class="border-t border-beams-gray divide-y divide-beams-gray">
+                <div class="py-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <span class="font-extrabold text-sm tracking-wider uppercase text-neutral-500">開催期間</span>
+                    <span class="sm:col-span-3 text-beams-black font-semibold">毎週 土曜日・日曜日 開催（常設サービス）</span>
+                </div>
+                <div class="py-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <span class="font-extrabold text-sm tracking-wider uppercase text-neutral-500">時間枠（三部構成）</span>
+                    <span class="sm:col-span-3 text-beams-black space-y-1 block">
+                        <span><strong class="text-beams-orange">第1部（定員4名）</strong>：10:00 〜 12:30</span><br>
+                        <span><strong class="text-beams-orange">第2部（定員4名）</strong>：14:00 〜 16:30</span><br>
+                        <span><strong class="text-beams-orange">第3部（定員4名）</strong>：17:00 〜 19:30</span><br>
+                        <span class="text-xs text-neutral-500 block pt-1">※一日の総定員は12名となっております。</span>
+                    </span>
+                </div>
+                <div class="py-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <span class="font-extrabold text-sm tracking-wider uppercase text-neutral-500">開催店舗</span>
+                    <span class="sm:col-span-3 text-beams-black">
+                        <strong>BEAMS ライフ横浜</strong><br>
+                        <span class="text-sm text-neutral-500">神奈川県横浜市西区高島2-16-1 ルミネ横浜 B1F（横浜駅 徒歩1分）</span>
+                    </span>
+                </div>
+                <div class="py-5 grid grid-cols-1 sm:grid-cols-4 gap-2">
+                    <span class="font-extrabold text-sm tracking-wider uppercase text-neutral-500">参加費・購入について</span>
+                    <span class="sm:col-span-3 text-beams-black">
+                        <strong>4,980円 (税込)</strong><br>
+                        <span class="text-xs text-neutral-500">※当日店舗レジにてお支払いいただきます。コーディネートされた服は、その場でご購入いただけます。ご購入は任意ですのでお気軽にお楽しみください。特製タイムカプセルは参加者全員にお持ち帰りいただけます。</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 予約セクション -->
+    <section id="booking-section" class="py-20 bg-beams-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-beams-orange font-extrabold text-sm tracking-widest block uppercase">RESERVATION</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Time Capsule Project 予約</h2>
+                <p class="text-neutral-600 text-sm max-w-xl mx-auto">
+                    ご希望の月を選択し、毎週の土・日のいずれかのお日にちと希望する時間枠をお選びください。
+                </p>
+            </div>
+
+            <!-- 予約フローの進捗インジケータ -->
+            <div class="flex items-center justify-center space-x-4 mb-10 max-w-lg mx-auto">
+                <div id="step-indicator-1" class="flex items-center space-x-2 text-beams-orange">
+                    <span class="w-8 h-8 rounded-full bg-beams-orange text-white flex items-center justify-center font-bold text-sm">1</span>
+                    <span class="font-bold text-xs sm:text-sm">日時選択</span>
+                </div>
+                <div class="h-0.5 w-12 bg-beams-gray" id="indicator-line-1"></div>
+                <div id="step-indicator-2" class="flex items-center space-x-2 text-neutral-400">
+                    <span class="w-8 h-8 rounded-full bg-beams-gray text-white flex items-center justify-center font-bold text-sm" id="step-badge-2">2</span>
+                    <span class="font-bold text-xs sm:text-sm">情報入力</span>
+                </div>
+                <div class="h-0.5 w-12 bg-beams-gray" id="indicator-line-2"></div>
+                <div id="step-indicator-3" class="flex items-center space-x-2 text-neutral-400">
+                    <span class="w-8 h-8 rounded-full bg-beams-gray text-white flex items-center justify-center font-bold text-sm" id="step-badge-3">3</span>
+                    <span class="font-bold text-xs sm:text-sm">完了</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-neutral-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
+                
+                <!-- 左サイドバー（選択概要などのプレビュー） -->
+                <div class="lg:col-span-4 bg-beams-black text-white p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-neutral-800">
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-beams-orange text-xs font-bold uppercase tracking-widest">SELECTED DETAILS</span>
+                            <h3 class="text-xl font-extrabold mt-1">選択中の予約内容</h3>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex justify-between items-center py-2 border-b border-neutral-800">
+                                <span class="text-neutral-400">開催店舗</span>
+                                <span class="font-bold">BEAMS ライフ横浜</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-neutral-800">
+                                <span class="text-neutral-400">体験時間</span>
+                                <span class="font-bold text-beams-orange">2時間30分</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-neutral-800">
+                                <span class="text-neutral-400">希望日時</span>
+                                <span class="font-bold text-right text-beams-orange" id="summary-datetime">未選択</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-neutral-800">
+                                <span class="text-neutral-400">参加費</span>
+                                <span class="font-bold text-lg">¥4,980</span>
+                            </div>
+                        </div>
+
+                        <!-- リアルタイム残数通知を偽装したワクワク演出 -->
+                        <div class="p-4 bg-beams-charcoal rounded-xl border border-neutral-800 flex items-start space-x-3 text-xs text-neutral-400">
+                            <i class="fa-solid fa-fire text-beams-orange text-base mt-0.5 animate-pulse"></i>
+                            <div>
+                                <span class="font-bold text-white block mb-0.5">予約枠が残り僅かです！</span>
+                                各部とも【定員4名様限定】のプレミアムな少人数制セッションとなっております。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-neutral-800">
+                        <p class="text-[11px] text-neutral-500 leading-relaxed">
+                            ※予約のキャンセル・変更は前日までマイページから可能です。キャンセル料はかかりません。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 右メイン（ステップ切り替えエリア） -->
+                <div class="lg:col-span-8 p-6 sm:p-10">
+
+                    <!-- STEP 1: 日時選択 -->
+                    <div id="step-content-1" class="space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <h3 class="text-lg font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-calendar text-beams-orange"></i> 希望のお日にちを選択
+                            </h3>
+                            <!-- 月切り替えタブ (動的に現在の月・翌月の名前に変更) -->
+                            <div class="inline-flex bg-beams-cream p-1 rounded-xl border border-neutral-200" id="month-tabs-container">
+                                <button type="button" onclick="changeMonth('current')" id="btn-month-current" class="px-5 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-wider transition-all duration-300 bg-beams-orange text-white shadow-sm">
+                                    今月
+                                </button>
+                                <button type="button" onclick="changeMonth('next')" id="btn-month-next" class="px-5 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-wider transition-all duration-300 text-neutral-500 hover:text-beams-black">
+                                    来月
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- カレンダーUI -->
+                        <div class="border border-beams-gray rounded-2xl p-4 bg-white shadow-sm">
+                            <div class="grid grid-cols-7 gap-1 text-center font-bold text-xs tracking-wider border-b border-beams-gray pb-3 mb-3 text-neutral-400">
+                                <div>月</div>
+                                <div>火</div>
+                                <div>水</div>
+                                <div>木</div>
+                                <div class="text-neutral-400">金</div>
+                                <div class="text-blue-600">土</div>
+                                <div class="text-beams-orange">日</div>
+                            </div>
+                            
+                            <!-- カレンダーグリッド (JSで動的生成) -->
+                            <div class="grid grid-cols-7 gap-2" id="calendar-days">
+                                <!-- 日付ボタンがここに入ります -->
+                            </div>
+                        </div>
+
+                        <!-- 時間枠選択 (三部構成) -->
+                        <div class="space-y-3 pt-4">
+                            <h3 class="text-lg font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-clock text-beams-orange"></i> 希望の時間枠を選択 <span class="text-xs font-normal text-neutral-500">(体験時間：各2時間30分 / 各部定員4名)</span>
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <!-- 第1部 -->
+                                <button type="button" onclick="selectTimeSection('part1')" id="time-card-part1" class="time-card text-left p-4 rounded-2xl border-2 border-beams-gray hover:border-beams-orange hover:bg-beams-orange/5 transition-all duration-300 relative group overflow-hidden opacity-50 cursor-not-allowed pointer-events-none flex flex-col justify-between min-h-[140px]">
+                                    <div>
+                                        <div class="bg-beams-orange text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full inline-block tracking-wider mb-2">
+                                            第1部
+                                        </div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-xl font-black text-beams-black font-space">10:00 - 12:30</span>
+                                        </div>
+                                        <p class="text-[10px] text-neutral-500 leading-snug">午前中の爽やかな時間からスタート</p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <span class="text-[10px] font-extrabold px-2 py-1 rounded-md bg-green-100 text-green-700 block text-center" id="part1-status-badge">日付未選択</span>
+                                    </div>
+                                </button>
+
+                                <!-- 第2部 -->
+                                <button type="button" onclick="selectTimeSection('part2')" id="time-card-part2" class="time-card text-left p-4 rounded-2xl border-2 border-beams-gray hover:border-beams-orange hover:bg-beams-orange/5 transition-all duration-300 relative group overflow-hidden opacity-50 cursor-not-allowed pointer-events-none flex flex-col justify-between min-h-[140px]">
+                                    <div>
+                                        <div class="bg-beams-orange text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full inline-block tracking-wider mb-2">
+                                            第2部
+                                        </div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-xl font-black text-beams-black font-space">14:00 - 16:30</span>
+                                        </div>
+                                        <p class="text-[10px] text-neutral-500 leading-snug">ランチ後の充実した午後のプライベート体験</p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <span class="text-[10px] font-extrabold px-2 py-1 rounded-md bg-green-100 text-green-700 block text-center" id="part2-status-badge">日付未選択</span>
+                                    </div>
+                                </button>
+
+                                <!-- 第3部 -->
+                                <button type="button" onclick="selectTimeSection('part3')" id="time-card-part3" class="time-card text-left p-4 rounded-2xl border-2 border-beams-gray hover:border-beams-orange hover:bg-beams-orange/5 transition-all duration-300 relative group overflow-hidden opacity-50 cursor-not-allowed pointer-events-none flex flex-col justify-between min-h-[140px]">
+                                    <div>
+                                        <div class="bg-beams-orange text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full inline-block tracking-wider mb-2">
+                                            第3部
+                                        </div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-xl font-black text-beams-black font-space">17:00 - 19:30</span>
+                                        </div>
+                                        <p class="text-[10px] text-neutral-500 leading-snug">夕暮れの落ち着いた横浜の雰囲気とともに</p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <span class="text-[10px] font-extrabold px-2 py-1 rounded-md bg-green-100 text-green-700 block text-center" id="part3-status-badge">日付未選択</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 次へボタン -->
+                        <div class="flex justify-end pt-6">
+                            <button type="button" onclick="goToStep(2)" id="btn-to-step2" class="bg-neutral-300 text-neutral-600 font-bold px-8 py-4 rounded-xl cursor-not-allowed tracking-widest transition-all duration-300 w-full sm:w-auto text-center" disabled>
+                                参加者情報の入力に進む <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: 参加者情報入力 -->
+                    <form id="step-content-2" class="space-y-6 hidden" onsubmit="submitBooking(event)">
+                        <h3 class="text-xl font-extrabold border-b border-beams-gray pb-2 mb-4 text-beams-black">
+                            <i class="fa-solid fa-user-pen text-beams-orange"></i> 参加者情報の登録
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 氏名 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-extrabold tracking-wider text-beams-black">お名前 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                                    <input type="text" id="form-name" required placeholder="ビームス 太郎" class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-beams-gray focus:border-beams-orange focus:outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <!-- 年齢 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-extrabold tracking-wider text-beams-black">ご年齢 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-cake-candles absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                                    <input type="number" id="form-age" required min="1" max="120" placeholder="22" class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-beams-gray focus:border-beams-orange focus:outline-none text-sm transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 電話番号 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-extrabold tracking-wider text-beams-black">電話番号 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                                    <input type="tel" id="form-phone" required placeholder="090-1234-5678" class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-beams-gray focus:border-beams-orange focus:outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <!-- メールアドレス -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-extrabold tracking-wider text-beams-black">メールアドレス <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                                    <input type="email" id="form-email" required placeholder="beams@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-beams-gray focus:border-beams-orange focus:outline-none text-sm transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 性別 (任意回答) -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-extrabold tracking-wider text-beams-black">性別 <span class="text-neutral-400 text-[10px]">(任意回答)</span></label>
+                                <div class="flex gap-2">
+                                    <label class="flex-1">
+                                        <input type="radio" name="gender" value="男性" class="sr-only peer">
+                                        <span class="block text-center py-3 rounded-xl border-2 border-beams-gray peer-checked:border-beams-orange peer-checked:bg-beams-orange/5 peer-checked:text-beams-orange font-bold text-xs cursor-pointer transition-all">男性</span>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="gender" value="女性" class="sr-only peer">
+                                        <span class="block text-center py-3 rounded-xl border-2 border-beams-gray peer-checked:border-beams-orange peer-checked:bg-beams-orange/5 peer-checked:text-beams-orange font-bold text-xs cursor-pointer transition-all">女性</span>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="gender" value="ノンバイナリー" class="sr-only peer">
+                                        <span class="block text-center py-3 rounded-xl border-2 border-beams-gray peer-checked:border-beams-orange peer-checked:bg-beams-orange/5 peer-checked:text-beams-orange font-bold text-[10px] sm:text-xs cursor-pointer transition-all font-space">Non-binary</span>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="gender" value="回答しない" class="sr-only peer" checked>
+                                        <span class="block text-center py-3 rounded-xl border-2 border-beams-gray peer-checked:border-beams-orange peer-checked:bg-beams-orange/5 peer-checked:text-beams-orange font-bold text-xs cursor-pointer transition-all">回答なし</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- コーディネートのご予算 -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-extrabold tracking-wider text-beams-black">コーディネートのご予算 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-wallet absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                                    <select id="form-budget" required class="w-full pl-10 pr-10 py-3 rounded-xl border-2 border-beams-gray focus:border-beams-orange focus:outline-none text-sm transition-all appearance-none bg-white font-semibold">
+                                        <option value="" disabled selected>予算目安を選択してください</option>
+                                        <option value="15,000円未満">15,000円未満</option>
+                                        <option value="15,000円〜30,000円">15,000円〜30,000円</option>
+                                        <option value="30,000円〜50,000円">30,000円〜50,000円</option>
+                                        <option value="50,000円以上">50,000円以上</option>
+                                        <option value="上限なし（スタッフにお任せ）">上限なし（スタッフにお任せ）</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 text-xs pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 子どもの頃夢中だったもの -->
+                        <div class="space-y-2 relative">
+                            <label class="block text-xs font-extrabold tracking-wider text-beams-black">
+                                子どもの頃に最も夢中だったものは何ですか？ <span class="text-red-500">*</span>
+                            </label>
+                            <p class="text-[11px] text-neutral-500 leading-normal">
+                                当時お気に入りだったおもちゃ、アニメ、ゲーム、ファッション、趣味など。BEAMSのスタッフが当日このエピソードを深掘りしながら、あなたと一緒に現地で特製カプセルを作成し、コーディネートテーマを決定します！
+                            </p>
+                            
+                            <textarea id="form-dream" required rows="4" placeholder="（例）小学校低学年のころ、カードゲームとゲームボーイアドバンスにドハマりしていました。特にお気に入りは、近所の幼馴染とダンボールを敷いて作った秘密基地で夕暮れまで対戦したことです。あの時のメタリックでちょっとメカっぽいカラーリングや、秘密基地のワクワク感が忘れられません。" class="w-full p-4 rounded-xl border-2 border-beams-gray focus:border-beams-orange focus:outline-none text-sm transition-all resize-none"></textarea>
+
+                            <!-- 入力ヒントのアイデアチップス -->
+                            <div class="flex flex-wrap gap-2 pt-1 items-center">
+                                <span class="text-[10px] text-neutral-400 font-bold"><i class="fa-regular fa-lightbulb"></i> 例をタップで入力:</span>
+                                <button type="button" onclick="insertSuggestion('1')" class="bg-beams-gray hover:bg-neutral-200 text-[10px] font-medium px-2.5 py-1 rounded-full text-neutral-700 transition-colors">
+                                    🎮 ミニ四駆とゲームボーイ
+                                </button>
+                                <button type="button" onclick="insertSuggestion('2')" class="bg-beams-gray hover:bg-neutral-200 text-[10px] font-medium px-2.5 py-1 rounded-full text-neutral-700 transition-colors">
+                                    👗 着せ替え人形とデコ帳
+                                </button>
+                                <button type="button" onclick="insertSuggestion('3')" class="bg-beams-gray hover:bg-neutral-200 text-[10px] font-medium px-2.5 py-1 rounded-full text-neutral-700 transition-colors">
+                                    ⛺ 秘密基地と虫捕り
+                                </button>
+                            </div>
+
+                            <!-- ✨ Gemini AI プレビュー診断連携ボタン -->
+                            <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-beams-orange/10 via-amber-500/5 to-transparent border border-beams-orange/20">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <p class="text-xs font-bold text-beams-orange flex items-center gap-1">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i> ✨AIコーディネート事前予想シミュレーション
+                                        </p>
+                                        <p class="text-[10px] text-neutral-500 mt-1">
+                                            入力された思い出とご予算規模をGeminiが分析し、どのようなコーディネートテーマになりそうかその場でスタイリング構想を生成します！
+                                        </p>
+                                    </div>
+                                    <button type="button" id="btn-gemini-analyze" onclick="analyzeDreamWithAI()" class="shrink-0 bg-beams-black hover:bg-beams-orange text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all duration-300 shadow-md flex items-center justify-center gap-1.5 border border-transparent hover:border-beams-orange">
+                                        <i class="fa-solid fa-sparkles text-beams-orange" id="gemini-sparkle-icon"></i> ✨スタイリングを予想する
+                                    </button>
+                                </div>
+
+                                <!-- AI結果表示用コンテナ -->
+                                <div id="gemini-result-container" class="mt-4 hidden p-4 bg-white border border-beams-orange/30 rounded-xl space-y-3 relative shadow-inner">
+                                    <div class="flex items-center justify-between border-b border-beams-gray pb-2">
+                                        <span class="text-xs font-bold text-beams-black flex items-center gap-1.5">
+                                            <i class="fa-solid fa-user-tie text-beams-orange"></i> BEAMS AIスタイリスト構想メモ
+                                        </span>
+                                        <button type="button" onclick="closeAIResult()" class="text-neutral-400 hover:text-beams-black text-xs">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-xs text-neutral-800 leading-relaxed space-y-2 whitespace-pre-line" id="gemini-result-text">
+                                        <!-- ここにGeminiのレスポンスが入ります -->
+                                    </div>
+                                    <div class="text-[9px] text-neutral-400 text-right">
+                                        Powered by Gemini 2.5 Flash
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ⚠️ 当日の持ち物に関する重要なお願い -->
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-1.5">
+                            <p class="font-extrabold flex items-center gap-1.5 text-amber-950 text-sm">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> 当日の持ち物について必ずご確認ください
+                            </p>
+                            <p class="leading-relaxed">
+                                当イベントは、会場にてスタッフがお客さまの思い出話をお伺いしながら、特製のタイムカプセルをその場で一緒に作成いたします。そのため、<strong>ご自身が子供の頃に夢中だったものに関連する思い出のアイテム（実物のおもちゃ、ゲーム機、本、当時の写真など）を必ずイベント当日会場にご持参ください。</strong>
+                            </p>
+                        </div>
+
+                        <!-- アクションボタン -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-6">
+                            <button type="button" onclick="goToStep(1)" class="w-full sm:w-1/3 py-4 rounded-xl font-bold tracking-widest text-sm border-2 border-neutral-200 hover:border-beams-black text-beams-black hover:bg-neutral-50 transition-all text-center">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> 日程選択に戻る
+                            </button>
+                            <button type="submit" class="w-full sm:w-2/3 py-4 bg-beams-orange text-white rounded-xl font-bold tracking-widest text-sm hover:bg-beams-black border border-beams-orange hover:border-beams-black transition-all shadow-xl shadow-beams-orange/20 text-center">
+                                予約を確定して「タイムカプセルチケット」を発行 <i class="fa-solid fa-paper-plane ml-1"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- STEP 3: 完了 -->
+                    <div id="step-content-3" class="space-y-8 hidden py-8 text-center">
+                        <div class="w-16 h-16 rounded-full bg-green-100 text-green-500 flex items-center justify-center text-3xl mx-auto shadow-inner animate-bounce">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <h3 class="text-2xl font-black text-beams-black tracking-tight">予約が確定しました！</h3>
+                            <div class="text-sm text-neutral-600 max-w-md mx-auto space-y-3 leading-relaxed">
+                                <p>ご登録のメールアドレス宛に予約完了のお知らせをお送りしました。</p>
+                                <div class="bg-amber-50 border border-amber-200 text-amber-950 p-4 rounded-xl text-left text-xs space-y-1">
+                                    <p class="font-bold flex items-center gap-1 text-amber-800"><i class="fa-solid fa-circle-exclamation"></i> 当日の重要なお願い</p>
+                                    <p>当日は店員とお話をしながらタイムカプセルを制作します。子供の頃に夢中だった<strong>「思い出の品（実物のおもちゃ、当時の写真など）」を忘れずに会場へご持参ください。</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- チケット風の予約情報表示 -->
+                        <div class="max-w-md mx-auto bg-beams-black text-white rounded-2xl border-2 border-beams-orange shadow-2xl overflow-hidden relative" id="ticket-capture-area">
+                            <!-- ドット・切り取り破線などの装飾 -->
+                            <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-beams-cream rounded-full border-r border-neutral-700"></div>
+                            <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-beams-cream rounded-full border-l border-neutral-700"></div>
+                            
+                            <!-- チケットヘッド -->
+                            <div class="bg-beams-orange text-white px-6 py-4 flex justify-between items-center border-b border-dashed border-white/20">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-space font-black tracking-widest text-sm">BEAMS</span>
+                                    <span class="text-[10px] bg-white text-beams-orange font-bold px-1.5 py-0.5 rounded">TICKET</span>
+                                </div>
+                                <span class="font-mono text-xs font-bold" id="ticket-number">#BM-2026-0000</span>
+                            </div>
+
+                            <!-- チケットボディ -->
+                            <div class="p-6 space-y-4 text-left">
+                                <div class="space-y-0.5">
+                                    <span class="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest block">EVENT NAME</span>
+                                    <h4 class="text-md font-bold text-white">Time Capsule Project</h4>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="space-y-0.5">
+                                        <span class="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest block">DATE & TIME</span>
+                                        <p class="text-xs font-bold text-beams-orange" id="ticket-datetime">未確定</p>
+                                    </div>
+                                    <div class="space-y-0.5">
+                                        <span class="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest block">LOCATION</span>
+                                        <p class="text-xs font-bold">BEAMS ライフ横浜 (Life Yokohama)</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="space-y-0.5">
+                                        <span class="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest block">PASSENGER NAME</span>
+                                        <p class="text-xs font-bold text-white" id="ticket-name">ビームス太郎 様</p>
+                                    </div>
+                                    <div class="space-y-0.5">
+                                        <span class="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest block">PRICE & BUDGET</span>
+                                        <p class="text-xs font-bold text-neutral-300">
+                                            参加費: ¥4,980<br>
+                                            <span class="text-[10px] text-beams-orange font-black" id="ticket-budget">洋服予算: 未設定</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-neutral-800 pt-3 space-y-0.5">
+                                    <span class="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest block">TIME CAPSULE STORY BASE</span>
+                                    <p class="text-xs text-neutral-300 italic line-clamp-2" id="ticket-dream">
+                                        「あの頃のスキ」がここに入ります
+                                    </p>
+                                </div>
+
+                                <!-- 当日の持ち物注意書き -->
+                                <div class="border-t border-neutral-800 pt-3 space-y-0.5">
+                                    <span class="text-[9px] text-amber-500 font-extrabold uppercase tracking-widest block">⚠️ REQUIRED ITEMS ON THE DAY</span>
+                                    <p class="text-[11px] text-neutral-300 leading-normal" id="ticket-warning">
+                                        子供の頃に夢中だった思い出の品（おもちゃ、本、当時の写真など）を当日必ずご持参ください。会場イベントスペースでの記念撮影写真を、完成したカプセルにその場で同封してお持ち帰りいただきます。服は当日その場で購入可能です。
+                                    </p>
+                                </div>
+
+                                <!-- ✨ AIインスピレーションのチケット内表示 -->
+                                <div id="ticket-ai-styling-wrapper" class="border-t border-neutral-800 pt-3 space-y-0.5 hidden">
+                                    <span class="text-[9px] text-beams-orange font-extrabold uppercase tracking-widest block">✨ AI STYLING INSPIRATION</span>
+                                    <p class="text-xs text-neutral-300 italic line-clamp-3 leading-relaxed" id="ticket-ai-styling">
+                                        AIによるスタイリング予想がここに入ります。
+                                    </p>
+                                </div>
+
+                                <!-- バーコード風 -->
+                                <div class="pt-4 flex flex-col items-center border-t border-neutral-800">
+                                    <div class="w-full h-8 bg-[repeating-linear-gradient(90deg,transparent,transparent_2px,#E5E5E5_2px,#E5E5E5_4px,transparent_4px,transparent_8px,#E5E5E5_8px,#E5E5E5_12px)] opacity-60 mb-1"></div>
+                                    <span class="text-[8px] font-mono tracking-widest text-neutral-500">BEAMSLIFEYOKOHAMA2026_TIMECAPSULE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 予約完了後アクション -->
+                        <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-4">
+                            <button type="button" onclick="copyTicketCode()" class="flex-1 py-3 border border-neutral-300 hover:border-beams-black text-beams-black font-bold text-xs rounded-xl tracking-wider hover:bg-neutral-50 transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i> チケット情報をコピー
+                            </button>
+                            <a href="#my-reservations-section" onclick="resetBookingForm()" class="flex-1 py-3 bg-beams-black text-white hover:bg-beams-orange font-bold text-xs rounded-xl tracking-wider transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-ticket"></i> マイ予約を確認する
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- コピペ通知等カスタムモーダル/トースト -->
+    <div id="toast-message" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-beams-black text-white px-6 py-3 rounded-full border border-beams-orange shadow-2xl text-xs font-bold tracking-widest flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-bell text-beams-orange"></i>
+        <span id="toast-text">メッセージ</span>
+    </div>
+
+    <!-- マイ予約履歴一覧（デモ検証用） -->
+    <section id="my-reservations-section" class="py-16 bg-white border-t border-beams-gray">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between border-b-2 border-beams-orange pb-4 mb-8">
+                <div>
+                    <h3 class="text-xl font-extrabold text-beams-black flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-beams-orange"></i> あなたの予約一覧 <span class="text-xs font-bold text-neutral-400">(マイページ)</span>
+                    </h3>
+                    <p class="text-xs text-neutral-500 mt-1">
+                        ブラウザ（ローカル）に保存されている予約です。ここから変更やキャンセルテストが行えます。
+                    </p>
+                </div>
+                <!-- デモ用に追加予約するリンク -->
+                <a href="#booking-section" class="text-xs bg-beams-cream hover:bg-beams-orange hover:text-white border border-beams-gray hover:border-beams-orange px-3 py-1.5 rounded-lg font-bold transition-all text-neutral-600">
+                    新規作成 <i class="fa-solid fa-plus text-[10px] ml-0.5"></i>
+                </a>
+            </div>
+
+            <!-- 予約が無い状態 -->
+            <div id="no-reservations-view" class="text-center py-12 bg-beams-cream rounded-2xl border border-dashed border-neutral-300 space-y-4">
+                <i class="fa-solid fa-calendar-xmark text-neutral-400 text-3xl"></i>
+                <p class="text-sm text-neutral-600 font-bold">現在、登録されている予約履歴はありません。</p>
+                <a href="#booking-section" class="inline-block bg-beams-orange text-white text-xs font-bold px-5 py-2.5 rounded-lg hover:bg-beams-black transition-colors">
+                    最初の日程選択へ
+                </a>
+            </div>
+
+            <!-- 予約がある状態の一覧 -->
+            <div id="reservations-list" class="space-y-4 hidden">
+                <!-- 動的に生成されます -->
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-beams-black text-white py-16 border-t-4 border-beams-orange">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+            <!-- ブランド -->
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-beams-orange text-white w-10 h-10 rounded-full font-black text-lg flex items-center justify-center font-space">
+                        B
+                    </div>
+                    <div>
+                        <span class="font-space font-black tracking-widest text-2xl">BEAMS</span>
+                        <span class="text-xs block tracking-widest text-beams-orange font-bold -mt-1">Time Capsule Project</span>
+                    </div>
+                </div>
+                <p class="text-neutral-400 text-xs leading-relaxed max-w-sm">
+                    1976年創業、常に時代のライフスタイルをリードしてきたBEAMS。今回のタイムカプセル・コーディネートは、BEAMS ライフ横浜がお届けするスペシャルな特別体験サービスです。
+                </p>
+                <div class="flex space-x-4 text-neutral-400 text-base">
+                    <a href="#" class="hover:text-beams-orange transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-beams-orange transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-beams-orange transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- 店舗情報 -->
+            <div>
+                <h4 class="font-bold text-sm tracking-widest border-l-2 border-beams-orange pl-3 mb-4">SHOP INFO</h4>
+                <p class="text-neutral-400 text-xs leading-relaxed">
+                    <strong>BEAMS ライフ横浜</strong><br>
+                    〒220-0011<br>
+                    神奈川県横浜市西区高島2-16-1<br>
+                    ルミネ横浜 B1F<br>
+                    TEL: 045-440-3020<br>
+                    営業時間: 10:00 - 21:00
+                </p>
+            </div>
+
+            <!-- 利用案内 -->
+            <div>
+                <h4 class="font-bold text-sm tracking-widest border-l-2 border-beams-orange pl-3 mb-4">GUIDELINES</h4>
+                <ul class="text-neutral-400 text-xs space-y-2">
+                    <li><a href="#" class="hover:underline">よくあるご質問 (FAQ)</a></li>
+                    <li><a href="#" class="hover:underline">個人情報の取り扱いについて</a></li>
+                    <li><a href="#" class="hover:underline">特定商取引法に基づく表記</a></li>
+                    <li><a href="#" class="hover:underline">お問い合わせ</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-neutral-800 text-center text-neutral-500 text-[10px] tracking-wider">
+            &copy; 2026 BEAMS Co., Ltd. All Rights Reserved. This is a simulation/concept reservation site.
+        </div>
+    </footer>
+
+    <!-- Javascript ロジック -->
+    <script>
+        // 現在日付をベースにした動的な月・日程選択（常設化対応）
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonthNum = today.getMonth() + 1; // 今月
+        // 翌月の算出
+        const nextMonthNum = currentMonthNum === 12 ? 1 : currentMonthNum + 1;
+        const nextYearNum = currentMonthNum === 12 ? currentYear + 1 : currentYear;
+
+        // ステート管理
+        let selectedMonthNum = currentMonthNum; 
+        let selectedYearNum = currentYear;
+        let selectedDateStr = null; // 選択された日付文字列
+        let selectedTimeSectionStr = null; // 'part1', 'part2', 'part3'
+        let currentStep = 1;
+        let aiStylingCache = ""; // 最新 of AI診断結果を一時保存するキャッシュ
+
+        // 子どもの頃夢中だったものの入力サンプルテンプレート
+        const suggestions = {
+            '1': "🎮 小学生のころ、ミニ四駆とゲームボーイアドバンスにドハマりしていました。特にお気に入りは、近所の幼馴染とダンボールを敷いて作った秘密基地で夕暮れまで対戦したことです。あの時のメタリックでちょっとメカっぽいカラーリングや、秘密基地のワクワク感が忘れられません。",
+            '2': "👗 小さいころは、きせかえ人形や、ビーズのアクセサリー、自分だけの可愛いデコラティブな「シール帳」を作るのが生きがいでした。とにかくパステルカラーや、グリッターのようなキラキラしたパーツが大好きで、お姫様みたいに重ね着することに強い憧れを持っていました。",
+            '3': "⛺ 休日はいつも裏山に入して、友達と「秘密基地」を作ったり、バッタやクワガタを捕まえたりして泥だらけになって遊んでいました。当時は迷彩服のようなカーゴパンツや、ポケットがたくさんついたサファリベストのような、サバイバル・実用性の高い服をカッコいいと思って愛用していました。"
+        };
+
+        // 各種定員マッピング
+        const timeSectionLabels = {
+            'part1': '第1部 10:00-12:30',
+            'part2': '第2部 14:00-16:30',
+            'part3': '第3部 17:00-19:30'
+        };
+
+        // ダミー予約データ管理 (localStorage)
+        const LOCAL_STORAGE_KEY = 'beams_timecapsule_bookings_v2';
+        let bookings = [];
+
+        window.onload = function() {
+            // タブのテキストを動的な月名にアップデート
+            document.getElementById('btn-month-current').innerText = `${currentMonthNum}月`;
+            document.getElementById('btn-month-next').innerText = `${nextMonthNum}月`;
+
+            // 初期データのロード
+            loadBookings();
+            // カレンダーの初期描画
+            renderCalendar();
+            // 履歴の描画
+            renderBookingsList();
+        }
+
+        // localStorageからデータ読み込み
+        function loadBookings() {
+            const data = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (data) {
+                bookings = JSON.parse(data);
+            } else {
+                bookings = [];
+            }
+        }
+
+        // localStorageへデータ保存
+        function saveBookings() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(bookings));
+        }
+
+        // トーストメッセージ表示
+        function showToast(text) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = text;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // 月切り替え (今月・来月のトグル)
+        function changeMonth(monthType) {
+            if (monthType === 'current') {
+                selectedMonthNum = currentMonthNum;
+                selectedYearNum = currentYear;
+                document.getElementById('btn-month-current').className = "px-5 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-wider transition-all duration-300 bg-beams-orange text-white shadow-sm";
+                document.getElementById('btn-month-next').className = "px-5 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-wider transition-all duration-300 text-neutral-500 hover:text-beams-black";
+            } else {
+                selectedMonthNum = nextMonthNum;
+                selectedYearNum = nextYearNum;
+                document.getElementById('btn-month-next').className = "px-5 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-wider transition-all duration-300 bg-beams-orange text-white shadow-sm";
+                document.getElementById('btn-month-current').className = "px-5 py-2 rounded-lg font-bold text-xs sm:text-sm tracking-wider transition-all duration-300 text-neutral-500 hover:text-beams-black";
+            }
+            
+            // 日付と時間枠をリセット
+            selectedDateStr = null;
+            selectedTimeSectionStr = null;
+            updateSummaryDisplay();
+            updateTimeSelectionUI();
+            
+            renderCalendar();
+        }
+
+        // 日付の日本語表示フォーマッタ
+        function formatJapaneseDate(dateStr) {
+            if (!dateStr) return "";
+            const parts = dateStr.split('-');
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            const weekDays = ["日", "月", "火", "水", "木", "金", "土"];
+            return `${parseInt(parts[1])}月${parseInt(parts[2])}日(${weekDays[d.getDay()]})`;
+        }
+
+        // カレンダーの描画 (金曜日を排除し、土・日のみアクティブ化)
+        function renderCalendar() {
+            const container = document.getElementById('calendar-days');
+            container.innerHTML = '';
+
+            // 選択月の1日の曜日と総日数を算出
+            const firstDay = new Date(selectedYearNum, selectedMonthNum - 1, 1);
+            let startDayOfWeek = firstDay.getDay(); // 0=日, 1=月, ..., 6=土
+            // 曜日インデックスを月曜始まり(0)〜日曜始まり(6)に変換
+            startDayOfWeek = startDayOfWeek === 0 ? 6 : startDayOfWeek - 1;
+
+            const maxDays = new Date(selectedYearNum, selectedMonthNum, 0).getDate();
+
+            // 開始曜日までの空スペースを埋める
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = "h-12 sm:h-14";
+                container.appendChild(emptyDiv);
+            }
+
+            // 日付ボタンを配置
+            for (let day = 1; day <= maxDays; day++) {
+                const dateBtn = document.createElement('button');
+                dateBtn.type = "button";
+                dateBtn.innerText = day;
+                
+                let baseClass = "h-12 sm:h-14 rounded-xl flex flex-col items-center justify-center text-sm font-bold transition-all relative ";
+                
+                // 対象日付の曜日を判定
+                const checkDate = new Date(selectedYearNum, selectedMonthNum - 1, day);
+                const dayOfWeek = checkDate.getDay(); // 0=日, 6=土 (金曜日:5 はアクティブ対象外)
+                const isAvailable = (dayOfWeek === 0 || dayOfWeek === 6);
+                const currentBtnDateStr = `${selectedYearNum}-${String(selectedMonthNum).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                if (isAvailable) {
+                    let colorClass = "text-beams-black";
+                    if (dayOfWeek === 6) colorClass = "text-blue-600"; // 土
+                    if (dayOfWeek === 0) colorClass = "text-beams-orange"; // 日
+                    
+                    if (selectedDateStr === currentBtnDateStr) {
+                        baseClass += "bg-beams-orange text-white border-2 border-beams-orange shadow-md shadow-beams-orange/20 scale-105 z-10";
+                    } else {
+                        baseClass += `${colorClass} bg-beams-cream hover:bg-beams-orange/15 border-2 border-transparent hover:scale-105`;
+                    }
+                    
+                    const smallLabel = document.createElement('span');
+                    smallLabel.className = "text-[9px] font-bold mt-0.5 " + (selectedDateStr === currentBtnDateStr ? "text-white/80" : "text-emerald-600");
+                    const seed = (selectedMonthNum * day) % 4 + 1; // 1〜4名枠のシミュレート
+                    smallLabel.innerText = selectedDateStr === currentBtnDateStr ? "選択中" : `残り${seed}枠`;
+                    
+                    dateBtn.className = baseClass;
+                    dateBtn.onclick = () => selectDate(day);
+                    dateBtn.appendChild(smallLabel);
+                } else {
+                    baseClass += "text-neutral-300 bg-neutral-50 border-2 border-transparent cursor-not-allowed text-xs";
+                    dateBtn.className = baseClass;
+                    dateBtn.disabled = true;
+                }
+                
+                container.appendChild(dateBtn);
+            }
+        }
+
+        // 日付が選択された時
+        function selectDate(day) {
+            selectedDateStr = `${selectedYearNum}-${String(selectedMonthNum).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            selectedTimeSectionStr = null;
+            renderCalendar();
+            updateTimeSelectionUI();
+            updateSummaryDisplay();
+        }
+
+        // 時間選択UIの活性化・状態更新
+        function updateTimeSelectionUI() {
+            const partIds = ['part1', 'part2', 'part3'];
+            
+            // 残り1枠の日における動的制御の実装
+            let isSingleChoiceDay = false;
+            let activePartIdForSingleChoice = '';
+
+            if (selectedDateStr) {
+                const parts = selectedDateStr.split('-');
+                const dayVal = parseInt(parts[2]);
+                const monthVal = parseInt(parts[1]);
+                const seed = (monthVal * dayVal) % 4 + 1;
+
+                // 残り1枠の日 (seed === 1) の場合：動的に1つの部だけをアクティブにし、他を「満席」にする
+                if (seed === 1) {
+                    isSingleChoiceDay = true;
+                    // 日付の剰余をベースに、第1部・第2部・第3部のいずれか1つのみを割り当てる
+                    const activeIndex = dayVal % 3;
+                    activePartIdForSingleChoice = partIds[activeIndex];
+                }
+            }
+
+            partIds.forEach(id => {
+                const card = document.getElementById(`time-card-${id}`);
+                const badge = document.getElementById(`${id}-status-badge`);
+                
+                if (selectedDateStr) {
+                    // もし残り1枠の日で、かつこの部が選択対象外の2つの枠だった場合：「満席」扱いにする
+                    if (isSingleChoiceDay && id !== activePartIdForSingleChoice) {
+                        card.className = "time-card text-left p-4 rounded-2xl border border-neutral-200 bg-neutral-100 opacity-60 cursor-not-allowed relative overflow-hidden pointer-events-none flex flex-col justify-between min-h-[140px]";
+                        badge.innerText = "満席";
+                        badge.className = "text-[10px] font-extrabold px-2 py-1 rounded-md bg-rose-100 text-rose-600 block text-center";
+                        return;
+                    }
+
+                    // 通常時、または残り1枠の日の対象アクティブ枠の場合
+                    card.className = "time-card text-left p-4 rounded-2xl border-2 transition-all duration-300 relative group overflow-hidden cursor-pointer flex flex-col justify-between min-h-[140px] " + 
+                        (selectedTimeSectionStr === id 
+                            ? "border-beams-orange bg-beams-orange/5 shadow-md scale-102" 
+                            : "border-beams-gray hover:border-beams-orange hover:bg-beams-orange/5 bg-white");
+                    card.onclick = () => selectTimeSection(id);
+                    badge.innerText = isSingleChoiceDay ? "残り1枠" : "予約可能";
+                    badge.className = isSingleChoiceDay 
+                        ? "text-[10px] font-extrabold px-2 py-1 rounded-md bg-amber-100 text-amber-700 block text-center animate-pulse"
+                        : "text-[10px] font-extrabold px-2 py-1 rounded-md bg-emerald-100 text-emerald-700 block text-center";
+                    
+                    // すでに自分でダミー予約を入れた部がある場合の制御
+                    const isBooked = bookings.some(b => b.dateStr === selectedDateStr && b.timeSection === id);
+                    if (isBooked) {
+                        card.className = "time-card text-left p-4 rounded-2xl border border-neutral-200 bg-neutral-100 opacity-60 cursor-not-allowed relative overflow-hidden pointer-events-none flex flex-col justify-between min-h-[140px]";
+                        badge.innerText = "予約済み";
+                        badge.className = "text-[10px] font-extrabold px-2 py-1 rounded-md bg-neutral-200 text-neutral-600 block text-center";
+                    }
+                } else {
+                    card.className = "time-card text-left p-4 rounded-2xl border-2 border-beams-gray bg-white transition-all duration-300 relative overflow-hidden opacity-50 cursor-not-allowed pointer-events-none flex flex-col justify-between min-h-[140px]";
+                    badge.innerText = "日付未選択";
+                    badge.className = "text-[10px] font-bold px-2 py-1 rounded-md bg-neutral-100 text-neutral-500 block text-center";
+                }
+            });
+            
+            checkStep1Validation();
+        }
+
+        // 時間枠選択時
+        function selectTimeSection(timeSec) {
+            selectedTimeSectionStr = timeSec;
+            updateTimeSelectionUI();
+            updateSummaryDisplay();
+        }
+
+        // 概要表示エリアの同期
+        function updateSummaryDisplay() {
+            const summaryDisplay = document.getElementById('summary-datetime');
+            
+            if (selectedDateStr) {
+                const dateText = formatJapaneseDate(selectedDateStr);
+                let timeText = "";
+                if (selectedTimeSectionStr) {
+                    timeText = ` (${timeSectionLabels[selectedTimeSectionStr]})`;
+                } else {
+                    timeText = " (時間枠未選択)";
+                }
+                summaryDisplay.innerText = dateText + timeText;
+            } else {
+                summaryDisplay.innerText = "未選択";
+            }
+        }
+
+        // STEP1完了チェック
+        function checkStep1Validation() {
+            const nextBtn = document.getElementById('btn-to-step2');
+            if (selectedDateStr && selectedTimeSectionStr) {
+                nextBtn.disabled = false;
+                nextBtn.className = "bg-beams-orange text-white font-bold px-8 py-4 rounded-xl cursor-pointer tracking-widest transition-all duration-300 w-full sm:w-auto text-center hover:bg-beams-black border border-beams-orange hover:border-beams-black shadow-lg shadow-beams-orange/20 hover:scale-105";
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.className = "bg-neutral-300 text-neutral-600 font-bold px-8 py-4 rounded-xl cursor-not-allowed tracking-widest transition-all duration-300 w-full sm:w-auto text-center";
+            }
+        }
+
+        // 画面のステップ遷移制御
+        function goToStep(stepNum) {
+            currentStep = stepNum;
+
+            document.getElementById('step-content-1').classList.add('hidden');
+            document.getElementById('step-content-2').classList.add('hidden');
+            document.getElementById('step-content-3').classList.add('hidden');
+            document.getElementById(`step-content-${stepNum}`).classList.remove('hidden');
+
+            const ind1 = document.getElementById('step-indicator-1');
+            const ind2 = document.getElementById('step-indicator-2');
+            const ind3 = document.getElementById('step-indicator-3');
+            const line1 = document.getElementById('indicator-line-1');
+            const line2 = document.getElementById('indicator-line-2');
+            const badge2 = document.getElementById('step-badge-2');
+            const badge3 = document.getElementById('step-badge-3');
+
+            if (stepNum === 1) {
+                ind1.className = "flex items-center space-x-2 text-beams-orange";
+                ind2.className = "flex items-center space-x-2 text-neutral-400";
+                ind3.className = "flex items-center space-x-2 text-neutral-400";
+                line1.className = "h-0.5 w-12 bg-beams-gray";
+                line2.className = "h-0.5 w-12 bg-beams-gray";
+                badge2.className = "w-8 h-8 rounded-full bg-beams-gray text-white flex items-center justify-center font-bold text-sm";
+                badge3.className = "w-8 h-8 rounded-full bg-beams-gray text-white flex items-center justify-center font-bold text-sm";
+            } else if (stepNum === 2) {
+                ind1.className = "flex items-center space-x-2 text-beams-black";
+                ind2.className = "flex items-center space-x-2 text-beams-orange";
+                ind3.className = "flex items-center space-x-2 text-neutral-400";
+                line1.className = "h-0.5 w-12 bg-beams-orange";
+                line2.className = "h-0.5 w-12 bg-beams-gray";
+                badge2.className = "w-8 h-8 rounded-full bg-beams-orange text-white flex items-center justify-center font-bold text-sm";
+                badge3.className = "w-8 h-8 rounded-full bg-beams-gray text-white flex items-center justify-center font-bold text-sm";
+            } else if (stepNum === 3) {
+                ind1.className = "flex items-center space-x-2 text-beams-black";
+                ind2.className = "flex items-center space-x-2 text-beams-black";
+                ind3.className = "flex items-center space-x-2 text-beams-orange";
+                line1.className = "h-0.5 w-12 bg-beams-orange";
+                line2.className = "h-0.5 w-12 bg-beams-orange";
+                badge2.className = "w-8 h-8 rounded-full bg-beams-black text-white flex items-center justify-center font-bold text-sm";
+                badge3.className = "w-8 h-8 rounded-full bg-beams-orange text-white flex items-center justify-center font-bold text-sm";
+            }
+
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 夢中だったものの推薦テキストの自動挿入
+        function insertSuggestion(id) {
+            const textarea = document.getElementById('form-dream');
+            textarea.value = suggestions[id];
+            showToast("おすすめのエモい例を挿入しました！自由に編集してください。");
+        }
+
+        // 指数バックオフによるエラーハンドリングつきGemini API呼び出し
+        async function callGeminiWithRetry(prompt, systemInstruction) {
+            const apiKey = ""; // The platform injects the API key at runtime if empty
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+            
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                } catch (error) {
+                    // Fail silently for retries as instructed
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Gemini APIの呼び出しに失敗しました。時間をおいてもう一度お試しください。");
+        }
+
+        // AIスタイリング診断の処理
+        async function analyzeDreamWithAI() {
+            const dreamInput = document.getElementById('form-dream').value.trim();
+            const ageInput = document.getElementById('form-age').value.trim();
+            const nameInput = document.getElementById('form-name').value.trim() || "ゲスト";
+            const budgetInput = document.getElementById('form-budget').value || "未指定";
+            
+            // ラジオボタン値（性別）
+            const genderNode = document.querySelector('input[name="gender"]:checked');
+            const genderInput = genderNode ? genderNode.value : "未回答";
+
+            if (!dreamInput) {
+                showToast("まずは『子どもの頃に夢中だったもの』を入力してください。");
+                return;
+            }
+
+            if (!document.getElementById('form-budget').value) {
+                showToast("『コーディネートのご予算』も選択してください。");
+                return;
+            }
+
+            // UIをローディング表示に切り替える
+            const btn = document.getElementById('btn-gemini-analyze');
+            const resultContainer = document.getElementById('gemini-result-container');
+            const resultText = document.getElementById('gemini-result-text');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin text-beams-orange"></i> ✨分析しています...`;
+            
+            resultContainer.classList.remove('hidden');
+            resultText.innerHTML = `
+                <div class="flex items-center space-x-2 text-neutral-500 py-4 justify-center">
+                    <span class="w-2 h-2 bg-beams-orange rounded-full animate-ping"></span>
+                    <span>思い出の品のエピソードからインスピレーションを紐解いています...</span>
+                </div>
+            `;
+
+            const systemPrompt = `
+                あなたは「BEAMS ライフ横浜」のトップファッションスタイリストです。
+                今回のイベント「Time Capsule Project」では、若者が子供のころに夢中だった思い出の品を持ち寄り、そのエピソードを店員が丁寧に聞きながらその場で特製タイムカプセルを作成します。そして、その思い出のルーツとなるエッセンス（色、形、当時の気分、ワクワク感）を、現代のBEAMSが得意とする洗練されたスタイリング（横浜の海風を感じる洗練されたストリートカジュアルやスマートな都会派ライフスタイル、メンズ・ウィメンズの多様なライン）に昇華させる特別な提案を行います。
+                当時の圧倒的な情熱やワクワクの「熱気」を取り戻し、「自分らしさ」を見つめ直すことができるエモーショナルなストーリーを組み立ててください。
+                
+                ■ 重要な制約：
+                提示される「コーディネートの予算」の枠内で最高のアイテム提案を行ってください。
+
+                ■ 提案の構成（マークダウン風ではなく、適度に改行し、絵文字を使ってスタイリッシュに）：
+                1. 💡分析されたコーディネートテーマ（例: 「ポートサイド・ノスタルジーカジュアル」など）
+                2. 🎨提案カラーパレット（思い出のアイテムからインスパイアされた色合い）
+                3. 👕キーアイテムの提案（BEAMSで当日提案されそうなアパレルアイテム、アウター、小物など。予算規模に見合うラインアップ）
+                4. ⚡スタイリングのポイントとメッセージ（エモーショナルな激励の一言）
+            `;
+
+            const userPrompt = `
+                お名前: ${nameInput}
+                年齢: ${ageInput ? ageInput + '歳' : '非公開'}
+                性別: ${genderInput}
+                ご予算目安: ${budgetInput}
+                子どもの頃に夢中だった思い出の品とストーリー:
+                「${dreamInput}」
+            `;
+
+            try {
+                const result = await callGeminiWithRetry(userPrompt, systemPrompt);
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (text) {
+                    aiStylingCache = text; // キャッシュに記録
+                    resultText.innerHTML = text.replace(/\n/g, '<br>');
+                    showToast("✨AIスタイリストからのインスピレーションが届きました！");
+                } else {
+                    throw new Error("応答の解析に失敗しました。");
+                }
+            } catch (error) {
+                resultText.innerHTML = `<span class="text-rose-500 font-semibold"><i class="fa-solid fa-circle-exclamation"></i> ${error.message}</span>`;
+                showToast("一時的にエラーが発生しました。");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-sparkles text-beams-orange"></i> ✨スタイリングを予想する`;
+            }
+        }
+
+        // AI結果表示を閉じる
+        function closeAIResult() {
+            document.getElementById('gemini-result-container').classList.add('hidden');
+        }
+
+        // 予約の最終送信処理
+        function submitBooking(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('form-name').value;
+            const age = document.getElementById('form-age').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const dream = document.getElementById('form-dream').value;
+            const budget = document.getElementById('form-budget').value;
+            
+            const genderNode = document.querySelector('input[name="gender"]:checked');
+            const gender = genderNode ? genderNode.value : "未回答";
+
+            const bookingId = "BM-" + currentYear + "-" + Math.floor(100000 + Math.random() * 900000);
+
+            const newBooking = {
+                id: bookingId,
+                dateStr: selectedDateStr,
+                timeSection: selectedTimeSectionStr,
+                name: name,
+                age: age,
+                gender: gender,
+                phone: phone,
+                email: email,
+                dream: dream,
+                budget: budget,
+                aiStyling: aiStylingCache,
+                createdAt: new Date().toISOString()
+            };
+
+            bookings.push(newBooking);
+            saveBookings();
+
+            // チケットプレビュー画面の値を更新
+            document.getElementById('ticket-number').innerText = `#${bookingId}`;
+            
+            let timeLabel = timeSectionLabels[selectedTimeSectionStr];
+            document.getElementById('ticket-datetime').innerText = `${formatJapaneseDate(selectedDateStr)}\n${timeLabel}`;
+            document.getElementById('ticket-name').innerText = `${name} 様 (${age}歳 / ${gender})`;
+            document.getElementById('ticket-dream').innerText = dream;
+            document.getElementById('ticket-budget').innerText = `洋服予算: ${budget}`;
+
+            // チケットにAIの事前インスピレーションを表示（あれば）
+            const ticketAiWrapper = document.getElementById('ticket-ai-styling-wrapper');
+            if (aiStylingCache) {
+                document.getElementById('ticket-ai-styling').innerHTML = aiStylingCache.substring(0, 150) + "... (チケット詳細をコピーすると全文を保持できます)";
+                ticketAiWrapper.classList.remove('hidden');
+            } else {
+                ticketAiWrapper.classList.add('hidden');
+            }
+
+            renderBookingsList();
+            goToStep(3);
+            showToast("予約が確定しました！横浜店でお待ちしています。");
+        }
+
+        // 予約の変更（再スケジュール）
+        function editBooking(bookingId) {
+            const target = bookings.find(b => b.id === bookingId);
+            if (!target) return;
+
+            document.getElementById('form-name').value = target.name;
+            document.getElementById('form-age').value = target.age;
+            document.getElementById('form-phone').value = target.phone;
+            document.getElementById('form-email').value = target.email;
+            document.getElementById('form-dream').value = target.dream;
+            document.getElementById('form-budget').value = target.budget || "";
+
+            if (target.aiStyling) {
+                aiStylingCache = target.aiStyling;
+                const resultContainer = document.getElementById('gemini-result-container');
+                const resultText = document.getElementById('gemini-result-text');
+                resultContainer.classList.remove('hidden');
+                resultText.innerHTML = target.aiStyling.replace(/\n/g, '<br>');
+            } else {
+                aiStylingCache = "";
+                document.getElementById('gemini-result-container').classList.add('hidden');
+            }
+
+            const genderRadios = document.querySelectorAll('input[name="gender"]');
+            genderRadios.forEach(radio => {
+                if (radio.value === target.gender) {
+                    radio.checked = true;
+                }
+            });
+
+            selectedDateStr = target.dateStr;
+            selectedTimeSectionStr = target.timeSection;
+            
+            const monthOfBooking = parseInt(target.dateStr.split('-')[1]);
+            const yearOfBooking = parseInt(target.dateStr.split('-')[0]);
+            
+            selectedMonthNum = monthOfBooking;
+            selectedYearNum = yearOfBooking;
+            
+            if (selectedMonthNum === currentMonthNum) {
+                changeMonth('current');
+            } else {
+                changeMonth('next');
+            }
+
+            selectDate(parseInt(target.dateStr.split('-')[2]));
+            selectTimeSection(target.timeSection);
+
+            bookings = bookings.filter(b => b.id !== bookingId);
+            saveBookings();
+            renderBookingsList();
+
+            goToStep(1);
+            showToast("予約の変更・再スケジュールを承りました。再選択後に送信してください。");
+        }
+
+        // 予約のキャンセル
+        function cancelBooking(bookingId) {
+            if (confirm("本当に予約をキャンセルしますか？")) {
+                bookings = bookings.filter(b => b.id !== bookingId);
+                saveBookings();
+                renderBookingsList();
+                
+                renderCalendar();
+                updateTimeSelectionUI();
+                
+                showToast("予約をキャンセルしました。");
+            }
+        }
+
+        // 予約フォームのリセット
+        function resetBookingForm() {
+            selectedDateStr = null;
+            selectedTimeSectionStr = null;
+            aiStylingCache = "";
+            updateSummaryDisplay();
+            
+            document.getElementById('step-content-2').reset();
+            document.getElementById('gemini-result-container').classList.add('hidden');
+            
+            renderCalendar();
+            updateTimeSelectionUI();
+            
+            goToStep(1);
+        }
+
+        // チケット情報のクリップボードコピー
+        function copyTicketCode() {
+            const ticketNum = document.getElementById('ticket-number').innerText;
+            const ticketDate = document.getElementById('ticket-datetime').innerText.replace('\n', ' ');
+            const ticketName = document.getElementById('ticket-name').innerText;
+            const ticketBudget = document.getElementById('ticket-budget').innerText;
+            
+            let aiTextStr = aiStylingCache ? `\n\n【✨ AIスタイリング予想】\n${aiStylingCache}` : "";
+            
+            const copyText = `【BEAMS Time Capsule Project 予約チケット】\n予約番号: ${ticketNum}\nご希望日時: ${ticketDate}\n参加者: ${ticketName}\n開催店舗: BEAMS ライフ横浜\n参加費: 4,980円\n${ticketBudget}\n\n⚠️【当日の持ち物に関する重要なお願い】\nイベント当日はご自身が子供の頃に夢中だったものに関連する思い出のアイテム（実物のおもちゃ、写真など）を必ずご持参ください。当日、会場にてスタッフがお話を聞きながらタイムカプセルを一緒にパッキング・制作します。また、店舗内イベントスペースでコーディネート姿の記念撮影を行い、その写真をカプセルに同封してお持ち帰りいただけます。気に入ったコーディネートはその場ですべて購入可能です。${aiTextStr}`;
+            
+            const el = document.createElement('textarea');
+            el.value = copyText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            showToast("予約チケットと✨AIスタイリング結果をコピーしました！");
+        }
+
+        // 予約履歴一覧のレンダリング
+        function renderBookingsList() {
+            const noView = document.getElementById('no-reservations-view');
+            const listView = document.getElementById('reservations-list');
+            
+            if (bookings.length === 0) {
+                noView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                return;
+            }
+
+            noView.classList.add('hidden');
+            listView.className = "space-y-4";
+            listView.innerHTML = '';
+
+            const sortedBookings = [...bookings].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            sortedBookings.forEach(item => {
+                const timeLabel = timeSectionLabels[item.timeSection];
+                const card = document.createElement('div');
+                card.className = "bg-beams-cream p-5 sm:p-6 rounded-2xl border-2 border-neutral-200 relative overflow-hidden transition-all hover:border-beams-orange hover:shadow-md";
+                
+                let aiDetailHtml = "";
+                if (item.aiStyling) {
+                    aiDetailHtml = `
+                        <div class="mt-2 bg-amber-500/5 border border-amber-500/20 rounded-lg p-3 text-xs text-neutral-800">
+                            <strong class="text-[10px] text-beams-orange block font-bold tracking-wider uppercase"><i class="fa-solid fa-wand-magic-sparkles"></i> ✨ AIインスピレーション予想メモ</strong>
+                            <span class="italic text-neutral-700 block mt-1 line-clamp-3">${item.aiStyling}</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="space-y-1 w-full sm:flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-beams-orange text-white text-[10px] font-black px-2 py-0.5 rounded tracking-wider uppercase font-space">YOKOHAMA</span>
+                                <span class="font-mono text-xs text-neutral-500 font-bold">#${item.id}</span>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-beams-black flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-check text-beams-orange"></i>
+                                ${formatJapaneseDate(item.dateStr)} <span class="text-sm font-semibold text-neutral-600">${timeLabel}</span>
+                            </h4>
+                            <p class="text-xs text-neutral-700">
+                                <strong>お名前:</strong> ${item.name} 様 (${item.age}歳 / ${item.gender}) &nbsp;|&nbsp; <strong>服の予算:</strong> ${item.budget || '未選択'} &nbsp;|&nbsp; <strong>体験費用:</strong> ¥4,980
+                            </p>
+                            <div class="mt-2 bg-white/75 border border-beams-gray rounded-lg p-3 text-xs text-neutral-600">
+                                <strong class="text-[10px] text-neutral-500 block font-bold tracking-wider uppercase"><i class="fa-solid fa-hourglass-start"></i> MEMORY IN THE CAPSULE</strong>
+                                <span class="line-clamp-2 italic">「${item.dream}」</span>
+                            </div>
+                            <div class="mt-2 text-[11px] text-amber-600 font-extrabold">
+                                <i class="fa-solid fa-circle-exclamation"></i> 当日必要な持ち物：幼少期の思い出のアイテム（おもちゃ、本、当時の写真など）※物理的なアイテムのみ対応
+                            </div>
+                            ${aiDetailHtml}
+                        </div>
+
+                        <!-- アクション（編集・削除） -->
+                        <div class="flex sm:flex-col gap-2 w-full sm:w-auto mt-2 sm:mt-0 shrink-0">
+                            <button type="button" onclick="editBooking('${item.id}')" class="flex-1 sm:flex-initial px-4 py-2 bg-white hover:bg-neutral-50 border border-neutral-300 rounded-lg text-xs font-bold text-neutral-700 transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square"></i> 変更
+                            </button>
+                            <button type="button" onclick="cancelBooking('${item.id}')" class="flex-1 sm:flex-initial px-4 py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg text-xs font-bold text-rose-600 transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-trash-can"></i> キャンセル
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listView.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
